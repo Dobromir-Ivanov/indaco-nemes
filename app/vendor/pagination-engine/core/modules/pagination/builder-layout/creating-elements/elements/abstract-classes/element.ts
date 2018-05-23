@@ -18,9 +18,9 @@ export abstract class Element implements IElement {
     
 
     constructor(properties: any, page: Page, propertiesManeger: any){
-        this.properties = this.setProperties(properties);
         this.page = page;
-        this.PropertiesManeger = propertiesManeger;  
+        this.PropertiesManeger = propertiesManeger;
+        this.properties = this.setProperties(properties);        
     }
 
     /**

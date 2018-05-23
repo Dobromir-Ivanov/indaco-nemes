@@ -7,9 +7,9 @@ var Element = /** @class */ (function () {
     function Element(properties, page, propertiesManeger) {
         this.rotationAngle = null;
         this.rootDocument = PAGINATION_ENGINE_GLOBAL_VARIABLES.root_document;
-        this.properties = this.setProperties(properties);
         this.page = page;
         this.PropertiesManeger = propertiesManeger;
+        this.properties = this.setProperties(properties);
     }
     /**
      * @description This method is used to create Indesign element
