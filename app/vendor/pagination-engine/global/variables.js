@@ -1,0 +1,5 @@
+var PAGINATION_ENGINE_GLOBAL_VARIABLES = /** @class */ (function () {
+    function PAGINATION_ENGINE_GLOBAL_VARIABLES() {
+    }
+    return PAGINATION_ENGINE_GLOBAL_VARIABLES;
+}());

@@ -1,0 +1,23 @@
+{
+    "compileOnSave": true,
+    "compilerOptions": {
+        "watch": true,
+        "module": "commonjs",
+        "noLib": true,
+        "noImplicitAny": true,
+        //"removeComments": true,
+        "preserveConstEnums": true,
+        //"inlineSourceMap": true,
+        "target": "es5",
+        "types": [
+            "InDesign/2018",
+            "Jind/ui",
+            "Jind/ui-query",
+            "Jind/http",
+            "indaco"
+        ]
+    },
+    "exclude": [
+        "node_modules"
+    ]
+}

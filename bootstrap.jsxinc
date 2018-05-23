@@ -1,0 +1,24 @@
+﻿// Settings InDesign 
+#target "indesign";
+#targetengine "session";
+
+// include javascript extension
+#include "./app/extend-script/setTimeout_v01/setTimeout.jsx"
+#include "./app/extend-script/typescript-extension-for-indesign/typescript-global-extension.js"
+
+// GLOBAL_VARIABLES, GLOBAL_FUNCTIONS
+#include "./app/global/variables.js";
+#include "./app/global/functions.js";
+
+// set app route path
+var basePath = new File($.fileName).path;
+GLOBAL_VARIABLES.setAppRoute(basePath);
+
+//  Configuration
+//#include "./app/config/config.jsxinc";
+
+// Start App
+#include "./app/main.js";
+
+// Test File
+//#include "./test-srever.js"
