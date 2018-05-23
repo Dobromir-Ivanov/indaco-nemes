@@ -1,1 +1,13 @@
-{"connect":"connect","publication":"Publication","load_external_file":"Load External File","connection_to_server_is_open":"Connection to server is open!","select_images_folder":"Select images folder","pagination":"PAGINATION","load_layout":"Load layout","exit":"Exit","set_directory_for_save_indesign_file":"Set directory for save indesign file","setting_the_directory_is_mandatory":"Setting the directory is mandatory","select_external_layout":"Select external layout"}
+{
+    "connect": "connessione al server",
+    "publication": "Pubblicazione",
+    "load_external_file": "Carica file esterno",
+    "connection_to_server_is_open": "La connessione al server è aperta!",
+    "select_images_folder": "Seleziona la cartella delle immagini",
+    "pagination": "PAGINATION",
+    "load_layout": "Carica il layout",
+    "exit": "Uscita",
+    "set_directory_for_save_indesign_file": "Imposta la directory per salvare il file indesign",
+    "setting_the_directory_is_mandatory": "L'impostazione della directory è obbligatoria!",
+    "select_external_layout": "Seleziona il layout esterno"
+}
