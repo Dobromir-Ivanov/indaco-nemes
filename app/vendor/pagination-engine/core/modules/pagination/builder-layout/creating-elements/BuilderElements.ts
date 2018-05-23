@@ -22,9 +22,6 @@ import { ILayoutDataElementRectngle } from "../../../../../../../interfaces/layo
 import { ILayoutDataElementTextFrame } from "../../../../../../../interfaces/layout-data/layout-data-elements-interface/layout-data-element-textfreme-interface";
 import { Notifier } from "../../../../../../../services/notifier";
 
-
-
-
 export class BuilderElements {
     //private content: any [];
     private workingPage: Page;
@@ -46,20 +43,20 @@ export class BuilderElements {
 
         let caountElements: number = content.length;
         for (let i = 0; i < caountElements; i++) {
-            const element: ILayoutDataElementTable & ILayoutDataElementRectngle & ILayoutDataElementTextFrame = content[i];
+            const elementProperties: ILayoutDataElementTable & ILayoutDataElementRectngle & ILayoutDataElementTextFrame = content[i];
         
-            if(element.hasOwnProperty('type')){
-                switch (element.type) {
+            if(elementProperties.hasOwnProperty('type')){
+                switch (elementProperties.type) {
                     case ETypeElement.textFrame: 
-                        new TextFrameElement(element, this.workingPage, PropertiesManeger);
+                        new TextFrameElement(elementProperties, this.workingPage, PropertiesManeger);
                         break;
                 
                     case ETypeElement.table: 
-                        let table: TableElement = new TableElement(element, this.workingPage, PropertiesManeger);
+                        let table: TableElement = new TableElement(elementProperties, this.workingPage, PropertiesManeger);
                         break;
 
                     case ETypeElement.rectangle: 
-                        let rectangle: RectangleElement = new RectangleElement(element, this.workingPage, null, PropertiesManeger);
+                        let rectangle: RectangleElement = new RectangleElement(elementProperties, this.workingPage, null, PropertiesManeger);
                         break;
                 }
             }
@@ -74,7 +71,7 @@ export class BuilderElements {
                 this.workingPage.select();
             } catch (error) {}
 
-            this.progressPagination.print(`Create ${element.type} -> ${i + 1}/${caountElements}`);
+            this.progressPagination.print(`Create ${elementProperties.type} -> ${i + 1}/${caountElements}`);
         }
     }
 

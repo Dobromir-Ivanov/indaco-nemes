@@ -1,3 +1,4 @@
+import { Notifier } from './../../../../../../../../../services/notifier';
 // GetAllElementEvents
 //@include './common/element-events/elementEvents.js'
 import {GetAllElementEvents} from './common/element-events/elementEvents'
@@ -11,7 +12,7 @@ import { IElementProperties } from '../../../../interfaces/element-properties/el
 
 export abstract class Element implements IElement {
     public page: Page;
-    public properties: any;
+    public properties: any;    
     public rotationAngle: number = null;
     public rootDocument: Document = PAGINATION_ENGINE_GLOBAL_VARIABLES.root_document;
     public PropertiesManeger: any;
@@ -20,7 +21,16 @@ export abstract class Element implements IElement {
     constructor(properties: any, page: Page, propertiesManeger: any){
         this.page = page;
         this.PropertiesManeger = propertiesManeger;
-        this.properties = this.setProperties(properties);        
+        this.properties = properties;
+        
+        try {
+            this.basePropertiesProcessing.call(this);
+        } catch (error) {
+            Notifier.error(`
+                Error from basePropertiesProcessing()\n
+                ${error}\n
+                File:${$.fileName}`);
+        }
     }
 
     /**
@@ -62,7 +72,6 @@ export abstract class Element implements IElement {
             }
         }
     }
-
     
     /**
      * applyPositionAndSaveLastElement
@@ -72,13 +81,11 @@ export abstract class Element implements IElement {
         let lastElement: TextFrame | Rectangle = this.applyPosition(content, elementProperties);
         PAGINATION_ENGINE_GLOBAL_VARIABLES.lastItem = lastElement;
     }
-    
 
     //.......... Private Methods ...........
     //^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-    private setProperties(properties: any): Object {
-
+    private basePropertiesProcessing(): Object {
+        let properties: any = this.properties;
         /**
         * @description Imlement Behavioral Disign Patterns (Chain of Resp.)
         * 
@@ -134,7 +141,6 @@ export abstract class Element implements IElement {
         let pw: any = docPref.pageWidth;
         element.move([0,0] , [pw, 0]);
     }
-
         /**
      * @name applyPosition
      * @class Element

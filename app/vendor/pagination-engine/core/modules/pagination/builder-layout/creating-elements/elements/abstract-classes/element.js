@@ -1,5 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+var notifier_1 = require("./../../../../../../../../../services/notifier");
 // GetAllElementEvents
 //@include './common/element-events/elementEvents.js'
 var elementEvents_1 = require("./common/element-events/elementEvents");
@@ -9,7 +10,13 @@ var Element = /** @class */ (function () {
         this.rootDocument = PAGINATION_ENGINE_GLOBAL_VARIABLES.root_document;
         this.page = page;
         this.PropertiesManeger = propertiesManeger;
-        this.properties = this.setProperties(properties);
+        this.properties = properties;
+        try {
+            this.basePropertiesProcessing.call(this);
+        }
+        catch (error) {
+            notifier_1.Notifier.error("\n                Error from basePropertiesProcessing()\n\n                " + error + "\n\n                File:" + $.fileName);
+        }
     }
     /**
      * @description This method is used to create Indesign element
@@ -53,7 +60,8 @@ var Element = /** @class */ (function () {
     };
     //.......... Private Methods ...........
     //^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    Element.prototype.setProperties = function (properties) {
+    Element.prototype.basePropertiesProcessing = function () {
+        var properties = this.properties;
         /**
         * @description Imlement Behavioral Disign Patterns (Chain of Resp.)
         *

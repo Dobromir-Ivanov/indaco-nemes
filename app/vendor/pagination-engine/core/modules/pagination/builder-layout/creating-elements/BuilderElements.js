@@ -23,17 +23,17 @@ var BuilderElements = /** @class */ (function () {
     BuilderElements.prototype.createByType = function (content) {
         var caountElements = content.length;
         for (var i = 0; i < caountElements; i++) {
-            var element = content[i];
-            if (element.hasOwnProperty('type')) {
-                switch (element.type) {
+            var elementProperties = content[i];
+            if (elementProperties.hasOwnProperty('type')) {
+                switch (elementProperties.type) {
                     case type_element_enum_1.ETypeElement.textFrame:
-                        new textFrameElement_1.TextFrameElement(element, this.workingPage, PropertiesManeger);
+                        new textFrameElement_1.TextFrameElement(elementProperties, this.workingPage, PropertiesManeger);
                         break;
                     case type_element_enum_1.ETypeElement.table:
-                        var table = new tableElement_1.TableElement(element, this.workingPage, PropertiesManeger);
+                        var table = new tableElement_1.TableElement(elementProperties, this.workingPage, PropertiesManeger);
                         break;
                     case type_element_enum_1.ETypeElement.rectangle:
-                        var rectangle = new rectangleElement_1.RectangleElement(element, this.workingPage, null, PropertiesManeger);
+                        var rectangle = new rectangleElement_1.RectangleElement(elementProperties, this.workingPage, null, PropertiesManeger);
                         break;
                 }
             }
@@ -46,7 +46,7 @@ var BuilderElements = /** @class */ (function () {
                 this.workingPage.select();
             }
             catch (error) { }
-            this.progressPagination.print("Create " + element.type + " -> " + (i + 1) + "/" + caountElements);
+            this.progressPagination.print("Create " + elementProperties.type + " -> " + (i + 1) + "/" + caountElements);
         }
     };
     // validation content data
