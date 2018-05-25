@@ -9,4 +9,5 @@ export interface IDataService {
 
 export interface IRouteDataService{
     connectToServer: string;
+    getProjects: string;
 }

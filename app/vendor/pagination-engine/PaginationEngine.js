@@ -1,6 +1,5 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-// PaginationModule
 //@include "./core/modules/pagination/PaginationModule.js"
 var PaginationModule_1 = require("./core/modules/pagination/PaginationModule");
 // PAGINATION_ENGINE_GLOBAL_VARIABLES

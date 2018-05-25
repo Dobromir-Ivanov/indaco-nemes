@@ -51,7 +51,9 @@ var PublicationCtrl = /** @class */ (function (_super) {
             if (selectProject != null) {
                 for (var index = 0; index < treeview.children.length; index++) {
                     var element = treeview.children[index];
-                    element.enabled = true;
+                    if (element.properties.linked_file != null) {
+                        element.enabled = true;
+                    }
                 }
                 selectProject.enabled = false;
                 _this.selectLayout = _this.dataService.getSelectProject(selectProject.properties.id);
@@ -95,11 +97,18 @@ var PublicationCtrl = /** @class */ (function (_super) {
         for (var i = 0; i < projects.length; i++) {
             var project = projects[i];
             var node = treeview.add('item', project.name);
-            node.image = File(GLOBAL_VARIABLES.app_assets__path + "/indesign.idrc");
+            if (project.linked_file == null) {
+                node.enabled = false;
+                node.image = File(GLOBAL_VARIABLES.app_assets__path + "/empty_file_indesign.idrc");
+            }
+            else {
+                node.image = File(GLOBAL_VARIABLES.app_assets__path + "/indesign.idrc");
+            }
             node.properties = {
                 id: project.id,
                 name: project.name,
-                data: project.creationData
+                data: project.created_at,
+                linked_file: project.linked_file
             };
         }
     };

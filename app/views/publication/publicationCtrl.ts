@@ -8,7 +8,7 @@ import { UiConfiguration } from '../../config/ui-configuration';
 //@include "../../vendor/pagination-engine/PaginationEngine.js"
 import {PaginationEngine} from '../../vendor/pagination-engine/PaginationEngine';
 
-import { IPaginationEngine } from '../../vendor/pagination-engine/interfaces/pagination-engine.interface';
+import { IPaginationEngine } from '../../vendor/pagination-engine/interfaces/pagination-engine-interface';
 
 import { Notifier } from '../../services/notifier';
 import { IController } from '../../interfaces/controller/controller-interface';
@@ -72,7 +72,9 @@ export class PublicationCtrl extends Controller {
             if(selectProject != null){
                 for (let index = 0; index < treeview.children.length; index++) {
                     const element = treeview.children[index];
-                    element.enabled = true;
+                    if(element.properties.linked_file != null){
+                        element.enabled = true;
+                    }
                 }
     
                 selectProject.enabled = false;
@@ -127,11 +129,18 @@ export class PublicationCtrl extends Controller {
             
             let node: any = treeview.add ('item', project.name);
 
-            node.image = File(GLOBAL_VARIABLES.app_assets__path + "/indesign.idrc");
+            if(project.linked_file == null){
+                node.enabled = false;
+                node.image = File(GLOBAL_VARIABLES.app_assets__path + "/empty_file_indesign.idrc");
+            }else{
+                node.image = File(GLOBAL_VARIABLES.app_assets__path + "/indesign.idrc");
+            }
+
             node.properties = {
                 id: project.id,
                 name: project.name,
-                data: project.creationData 
+                data: project.created_at,
+                linked_file: project.linked_file
             }
         }
     }

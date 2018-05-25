@@ -39,21 +39,28 @@ export class DataService implements IDataService {
     }
 
     getUserProjects(): IUserProject[] {
-        let UserProject: IUserProject[] = [{
-            id: 0,
-            name: 'PROJECT-1',
-            creationData: '11/05/20018'
-        },{
-            id: 1,
-            name: 'PROJECT-2',
-            creationData: '11/05/20018'
-        },{
-            id: 2,
-            name: 'PROJECT-3',
-            creationData: '11/05/20018'
-        }];
+        let userProjects: IUserProject[] = null;
 
-        return UserProject;
+        let url: IHttpGetOptins = {
+            host: this.host,
+            key: this.authentication,
+            route: this.route.getProjects
+        }
+
+        http.get(url, (res: IUserProject[]) => {
+            userProjects = res;
+        });
+
+        // validation
+        if(userProjects != null){
+            for (let i = 0; i < userProjects.length; i++) {
+                if (userProjects[i].hasOwnProperty('linked_file') && userProjects[i].linked_file == '') {
+                    userProjects[i].linked_file = null;
+                }
+            }
+        }
+
+        return userProjects;
     }
 
     getSelectProject(userProjectId: number): ILayoutData {
@@ -69,7 +76,8 @@ export class DataService implements IDataService {
 
     private setRoute(): IRouteDataService {
         let route: IRouteDataService = {
-            connectToServer: this.directory + '/connect/server'
+            connectToServer: this.directory + '/connect/server',
+            getProjects: this.directory + '/nemes/get_projects'
         }
 
         return route;

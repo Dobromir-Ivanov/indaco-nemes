@@ -1,8 +1,8 @@
 {
 	"authenticationPermission": {
-		"key": "ATMAzP9bHebl43dO_6x253mfwE1BRiYhlwK1vM-c9Dmps7LH31PHM3STkYmp6QYTMxMz8xWsDAA:",
-		"host": "192.168.1.33", 
-		"directory": "/carthesio/"
+		"key": "ATEAzv8BLADT_6tWSkxOzi_NK4nPTFGyMtRRKkvMyUzJLKmMT0ksSQWKmJpamBuYGxtY1gIA:",
+		"host": "192.168.1.7", 
+		"directory": "/3f3st0_dev/api/"
 	},
 	"apiConfiguration": {}
 

@@ -1,4 +1,4 @@
-import { IPaginationEngine } from './../../vendor/pagination-engine/interfaces/pagination-engine.interface';
+
 
 import { IController} from '../../interfaces/controller/controller-interface';
 import { IOptionsPagination, IOptionsPaginationValues } from '../common/options-pagination/options-pagination-interface';
@@ -14,6 +14,7 @@ import { FS } from '../../modules/fs/fs';
 import { ILayoutData } from '../../interfaces/layout-data/layout-data-interface';
 import { IPaginationSettings } from '../../interfaces/pagination-settings/pagination-settings-interface';
 import { IView } from '../../interfaces/view/view-interface';
+import { IPaginationEngine } from '../../vendor/pagination-engine/interfaces/pagination-engine-interface';
 
 
 export class LoadExternalFileCtrl extends Controller {

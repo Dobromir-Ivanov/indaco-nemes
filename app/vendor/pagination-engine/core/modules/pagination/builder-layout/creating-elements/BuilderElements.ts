@@ -1,4 +1,3 @@
-
 //@include './elements/table/tableElement.js'
 import {TableElement} from "./elements/table/tableElement"
 

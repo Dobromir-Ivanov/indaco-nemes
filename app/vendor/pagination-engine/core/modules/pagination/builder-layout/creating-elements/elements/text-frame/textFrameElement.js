@@ -10,13 +10,9 @@ var __extends = (this && this.__extends) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
+//@include '../abstract-classes/element.js'
 var element_1 = require("../abstract-classes/element");
 var notifier_1 = require("../../../../../../../../../services/notifier");
-// Element
-//@include '../abstract-classes/element.js'
-{
-    element_1.Element;
-}
 var TextFrameElement = /** @class */ (function (_super) {
     __extends(TextFrameElement, _super);
     function TextFrameElement(properties, page, PropertiesManeger) {

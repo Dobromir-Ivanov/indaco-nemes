@@ -1,10 +1,8 @@
+//@include '../abstract-classes/element.js'
 import { Element } from '../abstract-classes/element';
 import { Notifier } from '../../../../../../../../../services/notifier';
 import { IPropertiesManeger } from '../../../../interfaces/properties-maneger/properties-maneger-interface';
 import { IElementProperties } from '../../../../interfaces/element-properties/element-properties-interface';
-// Element
-//@include '../abstract-classes/element.js'
-{Element}
 
 export class TextFrameElement extends Element {
     private textFrame: TextFrame;
@@ -69,7 +67,7 @@ export class TextFrameElement extends Element {
     /**
      * @description Return Indesign object(TextFrame)
      */
-    public getSource (): TextFrame {
+    getSource (): TextFrame {
         return this.textFrame;
     }
 }

@@ -25,20 +25,24 @@ var DataService = /** @class */ (function () {
         return respons;
     };
     DataService.prototype.getUserProjects = function () {
-        var UserProject = [{
-                id: 0,
-                name: 'PROJECT-1',
-                creationData: '11/05/20018'
-            }, {
-                id: 1,
-                name: 'PROJECT-2',
-                creationData: '11/05/20018'
-            }, {
-                id: 2,
-                name: 'PROJECT-3',
-                creationData: '11/05/20018'
-            }];
-        return UserProject;
+        var userProjects = null;
+        var url = {
+            host: this.host,
+            key: this.authentication,
+            route: this.route.getProjects
+        };
+        http.get(url, function (res) {
+            userProjects = res;
+        });
+        // validation
+        if (userProjects != null) {
+            for (var i = 0; i < userProjects.length; i++) {
+                if (userProjects[i].hasOwnProperty('linked_file') && userProjects[i].linked_file == '') {
+                    userProjects[i].linked_file = null;
+                }
+            }
+        }
+        return userProjects;
     };
     DataService.prototype.getSelectProject = function (userProjectId) {
         var LayoutData = {
@@ -51,7 +55,8 @@ var DataService = /** @class */ (function () {
     };
     DataService.prototype.setRoute = function () {
         var route = {
-            connectToServer: this.directory + '/connect/server'
+            connectToServer: this.directory + '/connect/server',
+            getProjects: this.directory + '/nemes/get_projects'
         };
         return route;
     };

@@ -6,7 +6,7 @@ import { SettingPaginationService } from './services/setting-pagination-service/
 import { Notifier } from '../../../../../services/notifier';
 import { ILayoutData } from '../../../../../interfaces/layout-data/layout-data-interface';
 import { IPaginationSettings } from '../../../../../interfaces/pagination-settings/pagination-settings-interface';
-import { IPaginationModule } from './interfaces/pagination-module.interface';
+import { IPaginationModule } from './interfaces/pagination-module/pagination-module-interface';
 
 
 export class PaginationModule implements IPaginationModule {

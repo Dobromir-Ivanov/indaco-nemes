@@ -8,5 +8,6 @@ export interface IUser {
 export interface IUserProject {
     id: number;
     name: string;
-    creationData: string;
+    created_at: string;
+    linked_file: string;
 }

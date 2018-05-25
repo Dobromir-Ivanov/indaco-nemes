@@ -1,14 +1,25 @@
 const {assert, expect} = require('chai');
-//const {PaginationModule} = require('../app/vendor/pagination-engine/core/modules/pagination/PaginationModule');
+const sinon = require('sinon');
+const PaginationEngine = require('../app/vendor/pagination-engine/PaginationEngine');
+//const TestFunction = require('../test-file');
+const SettingPaginationService = require('../app/vendor/pagination-engine/core/modules/pagination/services/setting-pagination-service/setting-pagination-service')
 
-//let engine = new PaginationEngine().pagination([]);
+//let engine = PaginationEngine;
+
+//let test = new TestFunction();
+
 describe('Pagination Engine', () => {
-    describe('Module Pagination', () => {
+    describe('module pagination', () => {
+        it('Call with correct parameters', () => {
+            const layauData = [];
+            const documentSettings = {};
 
-        describe('expect(5+2).to.equal(7)', () => {
-            it('data settings = {}', () => {
-                expect(5+2).to.equal(7)
-            });
+            sinon.stub(SettingPaginationService);
+
+            expect(engine.pagination(layauData, documentSettings)).to.be(SettingPaginationService).to.been.have.calledOnce();
+            
+
+            sinon.restore();
         });
     });
 });
