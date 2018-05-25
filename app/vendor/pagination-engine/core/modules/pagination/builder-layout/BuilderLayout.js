@@ -50,12 +50,14 @@ var BuilderLayout = /** @class */ (function () {
         }
     };
     BuilderLayout.prototype.createMasterPages = function (masters) {
-        var self = this;
-        self.progressPagination.show();
-        for (var i = 0; i < masters.length; i++) {
-            var properties = masters[i];
-            var master = new master_1.Master(properties, self.rootDocument, self.progressPagination);
-            self.progressPagination.print("Create MasterSpreads -> " + (i + 1) + "/" + masters.length);
+        if (masters != undefined) {
+            var self = this;
+            self.progressPagination.show();
+            for (var i = 0; i < masters.length; i++) {
+                var properties = masters[i];
+                var master = new master_1.Master(properties, self.rootDocument, self.progressPagination);
+                self.progressPagination.print("Create MasterSpreads -> " + (i + 1) + "/" + masters.length);
+            }
         }
     };
     BuilderLayout.prototype.createLayoutContent = function (content) {

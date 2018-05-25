@@ -55,7 +55,7 @@ var LoadExternalFileCtrl = /** @class */ (function (_super) {
                 q.get({ id: 'select_images_folder' }).text = selectFolder.name;
             }
             _this.pagintationSettings = {
-                imagesFolder: selectFolder.name
+                imagesFolder: selectFolder.fullName
             };
         };
         $scope.paginationBtn = function () {

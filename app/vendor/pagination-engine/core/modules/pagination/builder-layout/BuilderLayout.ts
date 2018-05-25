@@ -69,14 +69,17 @@ export class BuilderLayout {
     }
 
     private createMasterPages(masters: any []): void {
-        let self: this = this;
 
-        self.progressPagination.show();
+        if(masters != undefined){
+            let self: this = this;
 
-        for (let i = 0; i < masters.length; i++) {
-            const properties =  masters[i];
-            const master: Master = new Master(properties, self.rootDocument, self.progressPagination);
-            self.progressPagination.print(`Create MasterSpreads -> ${i + 1}/${masters.length}`);
+            self.progressPagination.show();
+    
+            for (let i = 0; i < masters.length; i++) {
+                const properties =  masters[i];
+                const master: Master = new Master(properties, self.rootDocument, self.progressPagination);
+                self.progressPagination.print(`Create MasterSpreads -> ${i + 1}/${masters.length}`);
+            }
         }
     }
 

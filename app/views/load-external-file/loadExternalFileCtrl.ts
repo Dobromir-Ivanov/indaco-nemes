@@ -70,7 +70,7 @@ export class LoadExternalFileCtrl extends Controller {
             }
             
             this.pagintationSettings = {
-                imagesFolder: selectFolder.name
+                imagesFolder: selectFolder.fullName
             };
         }
 
