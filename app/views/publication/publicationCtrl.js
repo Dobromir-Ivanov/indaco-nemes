@@ -96,6 +96,9 @@ var PublicationCtrl = /** @class */ (function (_super) {
         // add all item from  tree view
         for (var i = 0; i < projects.length; i++) {
             var project = projects[i];
+            if (project.linked_file == null) {
+                project.name += " (" + i18n.__('empty') + ")";
+            }
             var node = treeview.add('item', project.name);
             if (project.linked_file == null) {
                 node.enabled = false;

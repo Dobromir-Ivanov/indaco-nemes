@@ -34,14 +34,6 @@ var DataService = /** @class */ (function () {
         http.get(url, function (res) {
             userProjects = res;
         });
-        // validation
-        if (userProjects != null) {
-            for (var i = 0; i < userProjects.length; i++) {
-                if (userProjects[i].hasOwnProperty('linked_file') && userProjects[i].linked_file == '') {
-                    userProjects[i].linked_file = null;
-                }
-            }
-        }
         return userProjects;
     };
     DataService.prototype.getSelectProject = function (userProjectId) {

@@ -126,6 +126,10 @@ export class PublicationCtrl extends Controller {
         // add all item from  tree view
         for(var i = 0; i < projects.length; i++){
             let project: IUserProject = projects[i];
+
+            if(project.linked_file == null){
+                project.name += ` (${i18n.__('empty')})`;
+            }
             
             let node: any = treeview.add ('item', project.name);
 

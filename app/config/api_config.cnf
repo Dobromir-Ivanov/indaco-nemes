@@ -2,7 +2,7 @@
 	"authenticationPermission": {
 		"key": "ATEAzv8BLADT_6tWSkxOzi_NK4nPTFGyMtRRKkvMyUzJLKmMT0ksSQWKmJpamBuYGxtY1gIA:",
 		"host": "192.168.1.7", 
-		"directory": "/3f3st0_dev/api/"
+		"directory": "/efesto/api/"
 	},
 	"apiConfiguration": {}
 

@@ -9,5 +9,6 @@
     "exit": "Uscita",
     "set_directory_for_save_indesign_file": "Imposta la directory per salvare il file indesign",
     "setting_the_directory_is_mandatory": "L'impostazione della directory è obbligatoria!",
-    "select_external_layout": "Seleziona il layout esterno"
+    "select_external_layout": "Seleziona il layout esterno",
+    "empty": "vuoto"
 }
