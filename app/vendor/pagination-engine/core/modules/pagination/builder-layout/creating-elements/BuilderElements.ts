@@ -7,6 +7,9 @@ import {RectangleElement} from "./elements/rectangle/rectangleElement"
 //@include './elements/text-frame/textFrameElement.js'
 import {TextFrameElement} from "./elements/text-frame/textFrameElement"
 
+//@include './elements/graphicLine/graphicLineElement.js'
+import { GraphicLineElement } from './elements/graphicLine/graphicLineElement';
+
 //@include '../../enums/type-element/type-element-enum.js'
 import { ETypeElement } from "../../enums/type-element/type-element-enum";
 
@@ -20,6 +23,7 @@ import { ILayoutDataElementTable } from "../../../../../../../interfaces/layout-
 import { ILayoutDataElementRectngle } from "../../../../../../../interfaces/layout-data/layout-data-elements-interface/layout-data-element-rectangle-interface";
 import { ILayoutDataElementTextFrame } from "../../../../../../../interfaces/layout-data/layout-data-elements-interface/layout-data-element-textfreme-interface";
 import { Notifier } from "../../../../../../../services/notifier";
+
 
 export class BuilderElements {
     //private content: any [];
@@ -51,11 +55,14 @@ export class BuilderElements {
                         break;
                 
                     case ETypeElement.table: 
-                        let table: TableElement = new TableElement(elementProperties, this.workingPage, PropertiesManeger);
+                        new TableElement(elementProperties, this.workingPage, PropertiesManeger);
                         break;
 
                     case ETypeElement.rectangle: 
-                        let rectangle: RectangleElement = new RectangleElement(elementProperties, this.workingPage, null, PropertiesManeger);
+                        new RectangleElement(elementProperties, this.workingPage, null, PropertiesManeger);
+                        break;
+                    case ETypeElement.graphicLines: 
+                        new GraphicLineElement(elementProperties, this.workingPage, null, PropertiesManeger);
                         break;
                 }
             }

@@ -6,6 +6,8 @@ var tableElement_1 = require("./elements/table/tableElement");
 var rectangleElement_1 = require("./elements/rectangle/rectangleElement");
 //@include './elements/text-frame/textFrameElement.js'
 var textFrameElement_1 = require("./elements/text-frame/textFrameElement");
+//@include './elements/graphicLine/graphicLineElement.js'
+var graphicLineElement_1 = require("./elements/graphicLine/graphicLineElement");
 //@include '../../enums/type-element/type-element-enum.js'
 var type_element_enum_1 = require("../../enums/type-element/type-element-enum");
 //@include './properties-elements/all-properties.js'
@@ -30,10 +32,13 @@ var BuilderElements = /** @class */ (function () {
                         new textFrameElement_1.TextFrameElement(elementProperties, this.workingPage, PropertiesManeger);
                         break;
                     case type_element_enum_1.ETypeElement.table:
-                        var table = new tableElement_1.TableElement(elementProperties, this.workingPage, PropertiesManeger);
+                        new tableElement_1.TableElement(elementProperties, this.workingPage, PropertiesManeger);
                         break;
                     case type_element_enum_1.ETypeElement.rectangle:
-                        var rectangle = new rectangleElement_1.RectangleElement(elementProperties, this.workingPage, null, PropertiesManeger);
+                        new rectangleElement_1.RectangleElement(elementProperties, this.workingPage, null, PropertiesManeger);
+                        break;
+                    case type_element_enum_1.ETypeElement.graphicLines:
+                        new graphicLineElement_1.GraphicLineElement(elementProperties, this.workingPage, null, PropertiesManeger);
                         break;
                 }
             }

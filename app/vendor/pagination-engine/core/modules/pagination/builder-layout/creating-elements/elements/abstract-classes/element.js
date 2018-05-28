@@ -81,13 +81,15 @@ var Element = /** @class */ (function () {
             this.page = propertiesNewPage.createNewPageAndResetLastItem();
         }
         var elementPropertiesKeys = [
-            //new ElementProperties.PLink(this.page),
+            // link
             new this.PropertiesManeger.PropertiesLink(this.page),
-            //new ElementProperties.PFillColor(),
+            // fillColor
             new this.PropertiesManeger.PropertiesFillColor(),
-            //new ElementProperties.PBordersTypes(),
+            // strokeColor
+            new this.PropertiesManeger.PropertiesStrokeColor(),
+            // bordersTypes
             new this.PropertiesManeger.PropertiesBordersTypes(),
-            //new ElementProperties.PAppliedMasterPage(this.page)
+            // masterPage
             new this.PropertiesManeger.PropertiesAppliedMasterPage(this.page)
         ];
         for (var i = 0; i < elementPropertiesKeys.length; i++) {

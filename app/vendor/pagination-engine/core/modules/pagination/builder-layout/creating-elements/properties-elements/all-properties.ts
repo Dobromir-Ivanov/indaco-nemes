@@ -1,3 +1,4 @@
+
 //@include "./link/PropertiesLink.js"
 //@include "./style/PropertiesStyle.js"
 //@include "./greps/PropertiesGreps.js"
@@ -7,6 +8,7 @@
 //@include "./paragraphs/PropertiesParagraphs.js"
 //@include "./textLists/PropertiesTextLists.js"
 //@include "./rowsHeight/PropertiesRowsHeight.js"
+//@include "./strokeColor/PropertiesStrokeColor.js"
 //@include "./bordersTypes/PropertiesBordersTypes.js"
 //@include "./columnsWidth/PropertiesColumnsWidth.js"
 //@include "./appliedMasterPage/PropertiesAppliedMasterPage.js"
@@ -20,6 +22,7 @@ export { PropertiesFillColor } from './fillColor/PropertiesFillColor';
 export { PropertiesTextLists } from './textLists/PropertiesTextLists';
 export { PropertiesParagraphs } from './paragraphs/PropertiesParagraphs';
 export { PropertiesRowsHeight } from './rowsHeight/PropertiesRowsHeight';
+export { PropertiesStrokeColor }  from './strokeColor/PropertiesStrokeColor';
 export { PropertiesBordersTypes } from './bordersTypes/PropertiesBordersTypes';
 export { PropertiesColumnsWidth } from './columnsWidth/PropertiesColumnsWidth';
 export { PropertiesAppliedMasterPage } from './appliedMasterPage/PropertiesAppliedMasterPage';

@@ -8,6 +8,7 @@
 //@include "./paragraphs/PropertiesParagraphs.js"
 //@include "./textLists/PropertiesTextLists.js"
 //@include "./rowsHeight/PropertiesRowsHeight.js"
+//@include "./strokeColor/PropertiesStrokeColor.js"
 //@include "./bordersTypes/PropertiesBordersTypes.js"
 //@include "./columnsWidth/PropertiesColumnsWidth.js"
 //@include "./appliedMasterPage/PropertiesAppliedMasterPage.js"
@@ -30,6 +31,8 @@ var PropertiesParagraphs_1 = require("./paragraphs/PropertiesParagraphs");
 exports.PropertiesParagraphs = PropertiesParagraphs_1.PropertiesParagraphs;
 var PropertiesRowsHeight_1 = require("./rowsHeight/PropertiesRowsHeight");
 exports.PropertiesRowsHeight = PropertiesRowsHeight_1.PropertiesRowsHeight;
+var PropertiesStrokeColor_1 = require("./strokeColor/PropertiesStrokeColor");
+exports.PropertiesStrokeColor = PropertiesStrokeColor_1.PropertiesStrokeColor;
 var PropertiesBordersTypes_1 = require("./bordersTypes/PropertiesBordersTypes");
 exports.PropertiesBordersTypes = PropertiesBordersTypes_1.PropertiesBordersTypes;
 var PropertiesColumnsWidth_1 = require("./columnsWidth/PropertiesColumnsWidth");

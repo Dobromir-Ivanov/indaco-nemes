@@ -29,6 +29,6 @@ export interface IElement {
     page: Page;
     properties: any;
     rotationAngle: number;
-    attachElementEvents(element: TextFrame, properties: IExternalElementProperties): void;
+    attachElementEvents(element: TextFrame, properties: any): void;
     applyPositionAndSaveLastElement(content: TextFrame | any, elementProperties?: any): void;
 }

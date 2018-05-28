@@ -1,5 +1,6 @@
 export enum ETypeElement {
     table = 'table',
     textFrame = 'textFrame',
-    rectangle = 'rectangle'
+    rectangle = 'rectangle',
+    graphicLines = 'graphicLine'
 }

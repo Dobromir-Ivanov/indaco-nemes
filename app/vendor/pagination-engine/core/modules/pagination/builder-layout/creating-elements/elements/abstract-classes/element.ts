@@ -107,16 +107,15 @@ export abstract class Element implements IElement {
         }
 
         let elementPropertiesKeys: IElementProperties[] = [
-            //new ElementProperties.PLink(this.page),
+            // link
             new this.PropertiesManeger.PropertiesLink(this.page),
-
-            //new ElementProperties.PFillColor(),
+            // fillColor
             new this.PropertiesManeger.PropertiesFillColor(),
-
-            //new ElementProperties.PBordersTypes(),
+            // strokeColor
+            new this.PropertiesManeger.PropertiesStrokeColor(),
+            // bordersTypes
             new this.PropertiesManeger.PropertiesBordersTypes(),
-
-            //new ElementProperties.PAppliedMasterPage(this.page)
+            // masterPage
             new this.PropertiesManeger.PropertiesAppliedMasterPage(this.page)
         ];
 
