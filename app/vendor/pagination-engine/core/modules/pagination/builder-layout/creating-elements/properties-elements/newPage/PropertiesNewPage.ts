@@ -2,14 +2,14 @@ import { IElementPropertiesKey } from "../../../../interfaces/element/element-in
 
 export class PropertiesNewPage implements IElementPropertiesKey {
     private page: Page;
-    private properties: IExternalElementProperties;
+    private properties: any;
     private rootDocument: Document = PAGINATION_ENGINE_GLOBAL_VARIABLES.root_document;
 
     constructor (page : Page) {
         this.page = page;
     }
 
-    isMatch(properties: IExternalElementProperties): boolean {
+    isMatch(properties: any): boolean {
         let respons: boolean = false;
         if(properties.hasOwnProperty('newPage') && !!properties.newPage){
             respons = true;

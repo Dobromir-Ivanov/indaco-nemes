@@ -1,12 +1,12 @@
 import { IElementProperties } from '../../../../interfaces/element-properties/element-properties-interface';
 
 export class PropertiesFillColor implements IElementProperties {
-    private properties: IExternalElementProperties;
+    private properties: any;
     private rootDocument: Document = PAGINATION_ENGINE_GLOBAL_VARIABLES.root_document;
 
 
 
-    isMatch(properties: IExternalElementProperties): boolean {
+    isMatch(properties: any): boolean {
         let respons: boolean = false;
         if(properties.hasOwnProperty('fillColor') && !!properties.fillColor){
             respons = true;

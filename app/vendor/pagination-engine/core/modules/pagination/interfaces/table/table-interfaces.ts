@@ -39,7 +39,7 @@ interface ITableTextFramePreferences {
     textColumnCount: number;
 }
 
-export interface ITableProperties extends IExternalElementProperties {
+export interface ITableProperties {
     styles:       ITableStyle[];
     images:       ITableCellImage[];
     greps:        ITableGreps[];

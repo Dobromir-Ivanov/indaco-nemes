@@ -1,10 +1,10 @@
 import { IElementProperties } from '../../../../interfaces/element-properties/element-properties-interface';
 
 export class PropertiesBordersTypes implements IElementProperties {
-    private properties: IExternalElementProperties | any;
+    private properties: any;
     private readonly typeRoundAngle: string = 'roundAngle';
 
-    isMatch(properties: IExternalElementProperties): boolean {
+    isMatch(properties: any): boolean {
         let respons: boolean = false;
         if(properties.hasOwnProperty('bordersTypes') && !!properties.bordersTypes){
             respons = true;

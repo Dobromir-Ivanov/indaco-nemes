@@ -47,14 +47,14 @@ export abstract class Element implements IElement {
      * @class Element
      * @method attachElementEvents(element: TextFrame, properties: IExternalElementProperties): void
      */
-    public attachElementEvents(element: TextFrame, properties: IExternalElementProperties): void { // TODO: Create anather method for create element events
+    public attachElementEvents(element: TextFrame, properties: any): void { // TODO: Create anather method for create element events
         
         // get exist events
         let allExistEvents: IElementEvent[] = GetAllElementEvents();
 
         // get external element events
         for (let index = 0; index < properties.events.length; index++) {
-            const externalElementEvents: IExternalElementEvent = properties.events[index];
+            const externalElementEvents: any = properties.events[index];
             let eventIsAtach: boolean = false;
 
             for (let i = 0; i < allExistEvents.length; i++) {

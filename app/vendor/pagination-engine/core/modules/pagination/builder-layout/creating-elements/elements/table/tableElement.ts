@@ -17,7 +17,7 @@ export class TableElement extends Element {
 
     createIndesignElement(): void {
         //let self: this = this;
-        let properties: ITableProperties & Object & LocationOptions = this.properties;
+        let properties: any = this.properties;
         let table: Table;
         let bodyTable: TextFrame;
         let doc: Document = PAGINATION_ENGINE_GLOBAL_VARIABLES.root_document;

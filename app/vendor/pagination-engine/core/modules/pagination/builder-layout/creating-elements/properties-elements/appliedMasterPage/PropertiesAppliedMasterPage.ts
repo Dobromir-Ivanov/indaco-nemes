@@ -2,14 +2,14 @@ import { IElementProperties } from '../../../../interfaces/element-properties/el
 
 export class PropertiesAppliedMasterPage implements IElementProperties {
     private page: Page;
-    private properties: IExternalElementProperties;
+    private properties: any;
     private rootDocument: Document = PAGINATION_ENGINE_GLOBAL_VARIABLES.root_document;
 
     constructor (page : Page) {
         this.page = page;
     }
 
-    isMatch(properties: IExternalElementProperties): boolean {
+    isMatch(properties: any): boolean {
         let respons: boolean = false;
         if(properties.hasOwnProperty('appliedMasterPage') && !!properties.appliedMasterPage){
             respons = true;

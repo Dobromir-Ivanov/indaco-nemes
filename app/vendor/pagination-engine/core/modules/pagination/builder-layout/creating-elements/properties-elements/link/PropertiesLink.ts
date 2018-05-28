@@ -2,13 +2,13 @@ import { IElementProperties } from '../../../../interfaces/element-properties/el
 
 export class PropertiesLink implements IElementProperties {
     private page: Page;
-    private properties: IExternalElementProperties;
+    private properties: any;
 
     constructor (page : Page) {
         this.page = page;
     }
 
-    isMatch(properties: IExternalElementProperties): boolean {
+    isMatch(properties: any): boolean {
         let respons: boolean = false;
         if(properties.hasOwnProperty('link') && !!properties.link){
             respons = true;

@@ -1,4 +1,4 @@
-interface IExternalTextFrame extends IExternalElementProperties {
+interface IExternalTextFrame {
     fillColor: string;
     paragraphs: IExternalParagraphs [];
 }
