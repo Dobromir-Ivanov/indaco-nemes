@@ -22,8 +22,14 @@ var all_controlers_1 = require("./all-controlers/all-controlers");
 var all_views_1 = require("./all-views/all-views");
 var ControllerManager = /** @class */ (function () {
     function ControllerManager() {
-        //private authService: AuthService = new AuthService();
-        this.dataService = new dataService_1.DataService(fs_1.FS.readJSON(File(GLOBAL_VARIABLES.app_config_path + '/api_config.cnf')));
+        var apiConfig = fs_1.FS.readJSON(File(GLOBAL_VARIABLES.app_config_path + '/api_config.cnf'));
+        var dataServiceConf = {
+            host: apiConfig.authenticationPermission.host,
+            directory: apiConfig.authenticationPermission.directory,
+            key: apiConfig.authenticationPermission.key
+        };
+        // http is a global module, declared to main.ts
+        this.dataService = new dataService_1.DataService(http, dataServiceConf);
         this.user = new user_1.User();
         this.messageLogger = new messageLogger_1.MessageLogger();
         this.IconBox = new iconBox_1.IconBox();

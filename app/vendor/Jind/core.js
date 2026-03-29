@@ -6,6 +6,7 @@ var ui_1 = require("./modules/ui/ui");
 //include "./modules/ui/core.js"
 // Http
 //@include "./modules/socket/http.js"
+var http_1 = require("./modules/socket/http");
 var Jind = /** @class */ (function () {
     function Jind() {
     }
@@ -17,7 +18,7 @@ var Jind = /** @class */ (function () {
     //static UI: UI = new UI();
     Jind.UI = ui_1.UI;
     Jind.UiQuery = ui_1.UiQuery;
-    Jind.Http = new Http();
+    Jind.Http = new http_1.Http();
     return Jind;
 }());
 exports.Jind = Jind;

@@ -10,7 +10,7 @@ interface IHttpGetOptins {
 }
 
 var JSON: any = JSON || {};
-class Http {
+export class Http {
     private statusCode: number;
     //private permissions: IAuthenticationPermission;
     

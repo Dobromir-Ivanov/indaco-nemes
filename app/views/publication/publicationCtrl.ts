@@ -78,7 +78,11 @@ export class PublicationCtrl extends Controller {
                 }
     
                 selectProject.enabled = false;
-                this.selectLayout = this.dataService.getSelectProject(selectProject.properties.id);
+                try {
+                    this.selectLayout = this.dataService.getSelectLayout(selectProject.properties.id);
+                } catch (error) {
+                    Notifier.error(error);
+                }
     
                 // set visible on the options panel
                 q.get({id: 'options_panel'}).visible = (!!this.selectLayout) ? true : false;

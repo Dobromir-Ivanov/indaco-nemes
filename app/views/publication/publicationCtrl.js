@@ -56,7 +56,12 @@ var PublicationCtrl = /** @class */ (function (_super) {
                     }
                 }
                 selectProject.enabled = false;
-                _this.selectLayout = _this.dataService.getSelectProject(selectProject.properties.id);
+                try {
+                    _this.selectLayout = _this.dataService.getSelectLayout(selectProject.properties.id);
+                }
+                catch (error) {
+                    notifier_1.Notifier.error(error);
+                }
                 // set visible on the options panel
                 q.get({ id: 'options_panel' }).visible = (!!_this.selectLayout) ? true : false;
                 q.get({ id: 'pagination_btn_panel' }).visible = (!!_this.selectLayout) ? true : false;

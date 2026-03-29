@@ -8,6 +8,7 @@ export class Notifier {
     }
 
     static error(message: string): void {
+
         $.writeln(message);
         //alert(message, 'Error', true);
     }

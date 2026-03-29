@@ -1,3 +1,5 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
 var JSON = JSON || {};
 var Http = /** @class */ (function () {
     function Http() {
@@ -201,3 +203,4 @@ var Http = /** @class */ (function () {
     };
     return Http;
 }());
+exports.Http = Http;

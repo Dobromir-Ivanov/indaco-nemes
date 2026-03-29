@@ -8,6 +8,7 @@ import { IJind } from './interfaces/jind-interface';
 
 // Http
 //@include "./modules/socket/http.js"
+import { Http } from './modules/socket/http';
 
 export class Jind {
     //static UI: UI = new UI();

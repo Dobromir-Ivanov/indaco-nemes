@@ -1,5 +1,5 @@
 import { IControllerMenager } from '../../interfaces/controllers-manager/controller-menager-interface';
-import { IDataService } from '../../interfaces/data-service/data-service-interface';
+import { IDataService, IDataServiceConfiguration } from '../../interfaces/data-service/data-service-interface';
 import { IUser } from '../../interfaces/user/user-interface';
 
 //@include "../../user/user.js"
@@ -46,11 +46,27 @@ import {
 
 export class ControllerManager implements IControllerMenager {
     //private authService: AuthService = new AuthService();
-    private dataService: IDataService = new DataService(FS.readJSON(File (GLOBAL_VARIABLES.app_config_path + '/api_config.cnf')));
-    private readonly user: IUser = new User();
-    private readonly messageLogger = new MessageLogger();
-    private readonly IconBox = new IconBox();
-    private readonly PaginationEngine: PaginationEngine = new PaginationEngine();
+    private dataService: IDataService;
+    private readonly user: IUser;
+    private readonly messageLogger: any;
+    private readonly IconBox: any;
+    private readonly PaginationEngine: PaginationEngine;
+
+    constructor(){
+        const apiConfig: any = FS.readJSON(File (GLOBAL_VARIABLES.app_config_path + '/api_config.cnf'));
+        const dataServiceConf: IDataServiceConfiguration = {
+            host: apiConfig.authenticationPermission.host,
+            directory: apiConfig.authenticationPermission.directory,
+            key: apiConfig.authenticationPermission.key
+        }
+
+        // http is a global module, declared to main.ts
+        this.dataService = new DataService(http, dataServiceConf);
+        this.user = new User();
+        this.messageLogger  = new MessageLogger();
+        this.IconBox  = new IconBox();
+        this.PaginationEngine = new PaginationEngine();
+    }
 
     Home(): void {
         let homeView: IController = new HomeCtrl(new HomeView, this.messageLogger, this.user, this.dataService,  this.IconBox);
